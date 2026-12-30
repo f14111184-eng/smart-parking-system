@@ -1,0 +1,618 @@
+{
+  "schema_version": "fee-snapshot-0.1-draft",
+  "generated_at": "2026-12-25T04:52:38.159475+08:00",
+  "fees": [
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_1",
+      "vehicle_type": "small_car",
+      "plan": "temporary",
+      "charge_fee_raw": "小型車:臨停每小時20元，未滿1小時者，以1小時計.月租每月3000元。機車:臨停每日每次20元，計價至午夜12點，隔日另計.月租每月600元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "hourly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": "ceil"
+        },
+        "subsequent": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "entry_amount_twd": null,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "臨停20元/時,未滿1小時者,以1小時計.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "subsequent.rounding",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_1",
+      "vehicle_type": "small_car",
+      "plan": "monthly",
+      "charge_fee_raw": "小型車:臨停每小時20元，未滿1小時者，以1小時計.月租每月3000元。機車:臨停每日每次20元，計價至午夜12點，隔日另計.月租每月600元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "monthly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": null,
+        "subsequent": null,
+        "entry_amount_twd": null,
+        "monthly_amount_twd": 3000,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "not_applicable",
+        "midnight_policy": "not_applicable"
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "月租每月3000元.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "月租適用資格與起訖"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_1",
+      "vehicle_type": "motorcycle",
+      "plan": "temporary",
+      "charge_fee_raw": "小型車:臨停每小時20元，未滿1小時者，以1小時計.月租每月3000元。機車:臨停每日每次20元，計價至午夜12點，隔日另計.月租每月600元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "per_entry",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": null,
+        "subsequent": null,
+        "entry_amount_twd": 20,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": "recharge_each_calendar_day"
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "臨停每日每次20元,計價至午夜12點,隔日另計.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "重入與離場端點",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_1",
+      "vehicle_type": "motorcycle",
+      "plan": "monthly",
+      "charge_fee_raw": "小型車:臨停每小時20元，未滿1小時者，以1小時計.月租每月3000元。機車:臨停每日每次20元，計價至午夜12點，隔日另計.月租每月600元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "monthly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": null,
+        "subsequent": null,
+        "entry_amount_twd": null,
+        "monthly_amount_twd": 600,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "not_applicable",
+        "midnight_policy": "not_applicable"
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "月租每月600元.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "月租適用資格與起訖"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_2",
+      "vehicle_type": "unknown",
+      "plan": "temporary",
+      "charge_fee_raw": "20元/時",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "hourly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "subsequent": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "entry_amount_twd": null,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "20元/時",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "vehicle_type",
+        "first.rounding",
+        "subsequent.rounding",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_3",
+      "vehicle_type": "unknown",
+      "plan": "temporary",
+      "charge_fee_raw": "臨停：每小時20元，第1小時(內)收費20元，爾後每增加半小時(內)加收10元。月租：3000元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "tiered",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": "ceil"
+        },
+        "subsequent": {
+          "unit_minutes": 30,
+          "amount_twd": 10,
+          "rounding": "ceil"
+        },
+        "entry_amount_twd": null,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "臨停:20元/時,第1小時(內)收費20元,爾後每增加半小時(內)加收10元.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "vehicle_type",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_3",
+      "vehicle_type": "unknown",
+      "plan": "monthly",
+      "charge_fee_raw": "臨停：每小時20元，第1小時(內)收費20元，爾後每增加半小時(內)加收10元。月租：3000元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "monthly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": null,
+        "subsequent": null,
+        "entry_amount_twd": null,
+        "monthly_amount_twd": 3000,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "not_applicable",
+        "midnight_policy": "not_applicable"
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "月租:3000元.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "vehicle_type",
+        "月租適用資格與起訖"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_4",
+      "vehicle_type": "unknown",
+      "plan": "temporary",
+      "charge_fee_raw": "每小時20元",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "hourly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "subsequent": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "entry_amount_twd": null,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "20元/時",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "vehicle_type",
+        "first.rounding",
+        "subsequent.rounding",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_5",
+      "vehicle_type": "unknown",
+      "plan": "temporary",
+      "charge_fee_raw": "臨停20元/時，停車未滿1小時者，以1小時計費。逾1小時以上的超出分鐘，若不逾30分鐘者，以半小時計算；如逾30分鐘者，仍以1小時計算收費。月租每月3000元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "tiered",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": "ceil"
+        },
+        "subsequent": {
+          "unit_minutes": 30,
+          "amount_twd": 10,
+          "rounding": "ceil"
+        },
+        "entry_amount_twd": null,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "臨停20元/時,停車未滿1小時者,以1小時計費.逾1小時以上的超出分鐘,若不逾30分鐘者,以半小時計算.如逾30分鐘者,仍以1小時計算收費.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "vehicle_type",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [
+        "半小時金額按時租折算，原文未獨立報價"
+      ],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_5",
+      "vehicle_type": "unknown",
+      "plan": "monthly",
+      "charge_fee_raw": "臨停20元/時，停車未滿1小時者，以1小時計費。逾1小時以上的超出分鐘，若不逾30分鐘者，以半小時計算；如逾30分鐘者，仍以1小時計算收費。月租每月3000元。",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "monthly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": null,
+        "subsequent": null,
+        "entry_amount_twd": null,
+        "monthly_amount_twd": 3000,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "not_applicable",
+        "midnight_policy": "not_applicable"
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "月租每月3000元.",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "vehicle_type",
+        "月租適用資格與起訖"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_6",
+      "vehicle_type": "small_car",
+      "plan": "temporary",
+      "charge_fee_raw": "小型車每小時20元 機車每次20元",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "hourly",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "subsequent": {
+          "unit_minutes": 60,
+          "amount_twd": 20,
+          "rounding": null
+        },
+        "entry_amount_twd": null,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "20元/時",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "first.rounding",
+        "subsequent.rounding",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    },
+    {
+      "schema_version": "fee-0.1-draft",
+      "parking_uid": "demo_6",
+      "vehicle_type": "motorcycle",
+      "plan": "temporary",
+      "charge_fee_raw": "小型車每小時20元 機車每次20元",
+      "charge_time_raw": "24小時",
+      "fee_rules": {
+        "mode": "per_entry",
+        "currency": "TWD",
+        "timezone": "Asia/Taipei",
+        "first": null,
+        "subsequent": null,
+        "entry_amount_twd": 20,
+        "monthly_amount_twd": null,
+        "charge_periods": null,
+        "day_types": null,
+        "daily_cap_twd": null,
+        "cap_status": "unknown",
+        "midnight_policy": null
+      },
+      "fee_status": "partial",
+      "source": {
+        "name": "SOA",
+        "via": "ParkingData",
+        "field": "charge_fee_raw"
+      },
+      "revision": null,
+      "effective_from": null,
+      "effective_until": null,
+      "fee_updated_at": null,
+      "evidence": [
+        "每次20元",
+        "SOA「收費費率」直接對應 ParkingData.charge_fee_raw，未改寫",
+        "SOA「收費時間」對應 ParkingData.charge_time，24小時代表全天收費"
+      ],
+      "unresolved": [
+        "費率有效期間",
+        "重入與離場端點",
+        "daily_cap_twd",
+        "免費寬限",
+        "平假日差異",
+        "midnight_policy",
+        "分時費率差異"
+      ],
+      "warnings": [],
+      "corrections": []
+    }
+  ]
+}

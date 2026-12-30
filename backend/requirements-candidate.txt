@@ -1,0 +1,6 @@
+# Candidate list based on imports. Versions and Python support await backend maintainer confirmation.
+fastapi
+uvicorn
+requests
+python-dotenv
+jsonschema

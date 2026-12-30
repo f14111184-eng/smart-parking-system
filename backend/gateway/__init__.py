@@ -1,0 +1,1 @@
+from gateway.upload_to_onem2m import upload_parking_data

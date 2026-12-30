@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T17:19:42.049692+08:00",
+  "area": {
+    "name": "合成展示區域",
+    "center_latitude": 22.9998,
+    "center_longitude": 120.232,
+    "search_radius_m": 1500
+  },
+  "parking_count": 6,
+  "data_sources": [
+    "SOA",
+    "TDX"
+  ],
+  "parking_lots": [
+    {
+      "parking_uid": "demo_1",
+      "parking_name": "示範停車場 1",
+      "parking_type": "合成示範",
+      "address": "合成示範地址 1",
+      "phone": null,
+      "latitude": 22.996306,
+      "longitude": 120.226256,
+      "coordinate_valid": true,
+      "regular_car_spaces": 150,
+      "total_car_spaces": 159,
+      "available_spaces": 39,
+      "availability_type": "TDX_Total_AvailableSpaces",
+      "data_status": "available",
+      "tdx_carpark_id": "00000001",
+      "data_collect_time": "2026-12-19T17:18:55+08:00",
+      "charge_fee_raw": "小型車:臨停每小時20元，未滿1小時者，以1小時計.月租每月3000元。機車:臨停每日每次20元，計價至午夜12點，隔日另計.月租每月600元。",
+      "charge_time": "24小時",
+      "distance_to_ncku_m": 704.7,
+      "source": {
+        "basic_data": "SOA",
+        "availability": "TDX"
+      },
+      "basic_data_updated_at": "2026-12-19T02:32:41"
+    },
+    {
+      "parking_uid": "demo_2",
+      "parking_name": "示範停車場 2",
+      "parking_type": "合成示範",
+      "address": "合成示範地址 2",
+      "phone": null,
+      "latitude": 22.996367,
+      "longitude": 120.225784,
+      "coordinate_valid": true,
+      "regular_car_spaces": 50,
+      "total_car_spaces": 57,
+      "available_spaces": 11,
+      "availability_type": "TDX_Total_AvailableSpaces",
+      "data_status": "available",
+      "tdx_carpark_id": "00000002",
+      "data_collect_time": "2026-12-19T17:18:55+08:00",
+      "charge_fee_raw": "20元/時",
+      "charge_time": "24小時",
+      "distance_to_ncku_m": 742,
+      "source": {
+        "basic_data": "SOA",
+        "availability": "TDX"
+      },
+      "basic_data_updated_at": "2026-12-19T02:32:41"
+    },
+    {
+      "parking_uid": "demo_3",
+      "parking_name": "示範停車場 3",
+      "parking_type": "合成示範",
+      "address": "合成示範地址 3",
+      "phone": null,
+      "latitude": 23.008003,
+      "longitude": 120.23226100000001,
+      "coordinate_valid": true,
+      "regular_car_spaces": 54,
+      "total_car_spaces": 60,
+      "available_spaces": 5,
+      "availability_type": "TDX_Total_AvailableSpaces",
+      "data_status": "available",
+      "tdx_carpark_id": "00000003",
+      "data_collect_time": "2026-12-19T17:18:55+08:00",
+      "charge_fee_raw": "臨停：每小時20元，第1小時(內)收費20元，爾後每增加半小時(內)加收10元。月租：3000元。",
+      "charge_time": "24小時",
+      "distance_to_ncku_m": 912.5,
+      "source": {
+        "basic_data": "SOA",
+        "availability": "TDX"
+      },
+      "basic_data_updated_at": "2026-12-19T02:32:41"
+    },
+    {
+      "parking_uid": "demo_4",
+      "parking_name": "示範停車場 4",
+      "parking_type": "合成示範",
+      "address": "合成示範地址 4",
+      "phone": null,
+      "latitude": 23.009284,
+      "longitude": 120.22571400000001,
+      "coordinate_valid": true,
+      "regular_car_spaces": 49,
+      "total_car_spaces": 56,
+      "available_spaces": 32,
+      "availability_type": "TDX_Total_AvailableSpaces",
+      "data_status": "available",
+      "tdx_carpark_id": "00000004",
+      "data_collect_time": "2026-12-19T17:18:55+08:00",
+      "charge_fee_raw": "每小時20元",
+      "charge_time": "24小時",
+      "distance_to_ncku_m": 1235.3,
+      "source": {
+        "basic_data": "SOA",
+        "availability": "TDX"
+      },
+      "basic_data_updated_at": "2026-12-19T02:32:41"
+    },
+    {
+      "parking_uid": "demo_5",
+      "parking_name": "示範停車場 5",
+      "parking_type": "合成示範",
+      "address": "合成示範地址 5",
+      "phone": null,
+      "latitude": 22.992491,
+      "longitude": 120.241296,
+      "coordinate_valid": true,
+      "regular_car_spaces": 231,
+      "total_car_spaces": 252,
+      "available_spaces": 77,
+      "availability_type": "TDX_Total_AvailableSpaces",
+      "data_status": "available",
+      "tdx_carpark_id": "00000005",
+      "data_collect_time": "2026-12-19T17:18:55+08:00",
+      "charge_fee_raw": "臨停20元/時，停車未滿1小時者，以1小時計費。逾1小時以上的超出分鐘，若不逾30分鐘者，以半小時計算；如逾30分鐘者，仍以1小時計算收費。月租每月3000元。",
+      "charge_time": "24小時",
+      "distance_to_ncku_m": 1251.4,
+      "source": {
+        "basic_data": "SOA",
+        "availability": "TDX"
+      },
+      "basic_data_updated_at": "2026-12-19T02:32:41"
+    },
+    {
+      "parking_uid": "demo_6",
+      "parking_name": "示範停車場 6",
+      "parking_type": "合成示範",
+      "address": "合成示範地址 6",
+      "phone": null,
+      "latitude": 22.991332,
+      "longitude": 120.223709,
+      "coordinate_valid": true,
+      "regular_car_spaces": 191,
+      "total_car_spaces": 200,
+      "available_spaces": 102,
+      "availability_type": "TDX_Total_AvailableSpaces",
+      "data_status": "available",
+      "tdx_carpark_id": "00000006",
+      "data_collect_time": "2026-12-19T17:18:55+08:00",
+      "charge_fee_raw": "小型車每小時20元 機車每次20元",
+      "charge_time": "24小時",
+      "distance_to_ncku_m": 1267.6,
+      "source": {
+        "basic_data": "SOA",
+        "availability": "TDX"
+      },
+      "basic_data_updated_at": "2026-12-19T02:32:41"
+    }
+  ]
+}
