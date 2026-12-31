@@ -10,6 +10,8 @@
   - [臺南市停車場即時剩餘車位資訊](https://data.tainan.gov.tw/DataSet/Detail/279b497b-43a3-408b-abe6-78da179eadad)
 - 通用條款：[政府資料開放授權條款第一版](https://data.gov.tw/license)。顯名至少應包含提供機關、資料集名稱／版本、取得或展示日期及授權條款連結。
 - TDX 平臺資料依[交通部運輸資料流通服務平臺資料授權利用條款](https://tdx.transportdata.tw/term)區分免審核與需審核資料。免審核資料可重製、散布、公開傳輸、編輯、改作及再授權；公開或加值衍生物仍須標示「交通部運輸資料流通服務平臺」或資料來源單位。需審核資料必須依來源單位規定取得授權。
+- 本專案使用 [TDX 基礎會員](https://tdx.transportdata.tw/pricing)，目前為 0 元／月、3 虛擬點數／月及 5 次／分／金鑰。免費方案僅說明 API 使用及呼叫費用，不代表所有資料均為免審核、可公開散布或可用於商品化。
+- 實際停車資料是否為免審核、需審核或套用個別來源限制，應以資料集詮釋資料及當時有效的 TDX 條款為準；正式公開前應保存專案方案、資料集授權分類及取得日期。
 - 本專案不得提交 TDX Client Secret、Access Token 或 oneM2M Origin。公開前應確認實際使用的 TDX 資料分類、會員方案及任何資料集個別限制。
 - 地圖圖磚與資料來自 OpenStreetMap；瀏覽頁面應保留其署名。OpenStreetMap 資料依 ODbL，衍生資料庫再次散布時需遵守 [ODbL](https://opendatacommons.org/licenses/odbl/)；完整說明見 [OpenStreetMap copyright](https://www.openstreetmap.org/copyright)。
 - 本文件確認資料及平台條款，不代表專案自有程式、後端實作或聯合開發成果已取得公開授權。正式公開前仍須由權利人決定專案 License。

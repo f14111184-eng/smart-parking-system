@@ -32,4 +32,5 @@ Eclipse OM2M is distributed under the Eclipse Public License 2.0. The project sh
 
 - Tainan open data may be provided under the Government Data Open License, version 1.
 - TDX data is governed by the MOTC TDX data authorization terms and may distinguish no-review and review-required datasets.
+- The project uses TDX Basic Membership: TWD 0/month, 3 virtual points/month, and 5 requests/minute/key. This free plan covers API usage limits and does not grant redistribution rights beyond dataset-specific authorization terms.
 - Any release must include the applicable source attribution and must not include TDX credentials or oneM2M secrets.
