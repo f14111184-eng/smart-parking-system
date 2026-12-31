@@ -186,7 +186,11 @@ In Windows PowerShell, use `npm.cmd` for the same commands. The current frontend
 - The demo has six synthetic lots. Availability and prices are illustrative, and distance is straight-line.
 - Conditional reference prices depend on accepted assumptions and may differ from actual charges. Unsupported rules or missing evidence can leave an estimate unavailable.
 - Full deployment requires maintainer confirmation of the dependency baseline, CSE initialization, access controls, subscriptions, and joint verification of the notification chain. Manual refresh stays disabled in read-only mode.
-- Project source licensing remains for the rights holders to decide. Tainan Open Data and TDX have separate reuse conditions: published data and derivatives require the applicable attribution, and TDX datasets require review of their no-review or review-required status. See the [data-source and licensing guide](docs/DATA-SOURCES.md) and [release preparation notes](docs/RELEASE-PREP.md). Map attribution is displayed in the app.
+- Tainan Open Data and TDX have separate reuse conditions: published data and derivatives require the applicable attribution, and TDX datasets require review of their no-review or review-required status. See the [data-source and licensing guide](docs/DATA-SOURCES.md) and [release preparation notes](docs/RELEASE-PREP.md). Map attribution is displayed in the app.
+
+## License
+
+The project source code is licensed under the [MIT License](LICENSE). This license applies to the project code and documentation supplied by the rights holders. It does not grant rights to SOA, TDX, Eclipse OM2M, OpenStreetMap, or third-party package data or software; see [Third-Party Notices](THIRD-PARTY-NOTICES.md) and [Data Sources](docs/DATA-SOURCES.md).
 
 ## Contributors
 
