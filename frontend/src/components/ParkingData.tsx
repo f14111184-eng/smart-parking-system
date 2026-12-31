@@ -16,7 +16,7 @@ export const sourceLabels:Record<Source,string>={
   local_sample:'新版歷史快照',local_legacy:'舊版歷史快照',mock_api:'Mock API · 模擬資料',remote_api:'正式後端 API',
 }
 const statusLabels={
-  idle:'等待取得資料',local:'已載入歷史資料',loading:'請求中',success:'取得成功',error:'更新失敗',
+  idle:'等待取得資料',local:'已載入歷史資料',loading:'API 請求中',success:'API 取得成功',error:'API 連線或取得資料失敗',
 }
 
 const updateLabels={
@@ -40,15 +40,18 @@ export function DataStatus({state,refresh,manualUpdate,children,freshness}:{
       {manualUpdate && <button type="button" disabled={state.request_status==='loading'} onClick={manualUpdate}>手動更新資料</button>}
     </div>
     <div role="status" data-request={state.request_status}>
-      <p>{statusLabels[state.request_status]} · {counts.size
+      <p>{statusLabels[state.request_status]}</p>
+      <p>車位資料時效 · {counts.size
         ? [...counts].map(([label,count])=>label+' '+count+' 場').join('／')
         : '車位新鮮度未判定'}</p>
       {state.manualUpdate && <p data-update={state.manualUpdate.phase}>{updateLabels[state.manualUpdate.phase]}
         {state.manualUpdate.error && ' · '+state.manualUpdate.error.message}</p>}
       {state.actual_source!==state.requested_source && <p>請求來源 · {sourceLabels[state.requested_source]}</p>}
       {state.fallback_reason==='history_after_failure' && <p>歷史資料備援</p>}
+      {state.historical && <p>非即時資料，僅供展示 · 歷史快照時間　<time dateTime={state.data?.generated_at}>{state.data?.generated_at}</time></p>}
       {state.fallback_reason==='retained_after_failure' && <p>保留上次成功取得的資料</p>}
-      {state.last_success_at && <p>最後一次成功取得時間 · <time dateTime={state.last_success_at}>{state.last_success_at}</time></p>}
+      {state.last_success_at && <p>前端最後成功取得時間 · <time dateTime={state.last_success_at}>{state.last_success_at}</time></p>}
+      {state.requested_source==='remote_api' && <p>oneM2M CIN 建立時間 · 正式 API 未提供</p>}
       {(state.error || state.configurationError) && <p>{state.error?.message ?? state.configurationError}</p>}
     </div>
   </div>

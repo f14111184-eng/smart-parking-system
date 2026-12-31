@@ -17,13 +17,14 @@ export type DataState = Omit<RepositoryState,'request_status'> & {
   }
 }
 
-export function resolveDataConfig(search:string, options:{allowMock:boolean;allowRemote:boolean;baseUrl?:string; remoteOrigin?:string; remoteRefresh?:boolean}):DataConfig {
+export function resolveDataConfig(search:string, options:{allowMock:boolean;allowRemote:boolean;defaultRemote?:boolean;baseUrl?:string; remoteOrigin?:string; remoteRefresh?:boolean}):DataConfig {
   const params=new URLSearchParams(search)
-  const source=params.get('source')
+  const source=params.get('source') ?? (options.defaultRemote && params.get('snapshot')!=='legacy'?'remote':null)
   if(source==='mock' || source==='remote'){
     const requested_source=source==='mock'?'mock_api':'remote_api'
     try {
-      if(source==='mock'?!options.allowMock:!options.allowRemote) throw new Error('此資料來源尚未啟用')
+      if(source==='mock'?!options.allowMock:!options.allowRemote) throw new Error(
+        source==='remote'?'正式 API 的同源代理尚未設定':'此資料來源尚未啟用')
       if(source==='remote' && options.remoteOrigin){
         const baseUrl=normalizeBaseUrl(options.remoteOrigin)+'/backend'
         return {requested_source,baseUrl,remoteProxy:true,remoteRefresh:options.remoteRefresh===true}
@@ -51,6 +52,8 @@ export function createParkingDataController(config:DataConfig,fetchImpl?:typeof 
   let active:AbortController|null=null
   if(!baseUrl) void repository.load()
   const view=(value:RepositoryState):DataState=>({...value,requested_source,actual_source:value.source,
+    fallback_reason:configurationError && requested_source==='remote_api' && value.historical
+      ? 'history_after_failure' : value.fallback_reason,
     request_status:configurationError?'error':value.request_status,configurationError})
   let state=view(repository.getState())
   function publish(next:DataState){

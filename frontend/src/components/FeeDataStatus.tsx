@@ -10,7 +10,7 @@ export function FeeDataStatus({state,refresh}:{state:FeeDataState;refresh?:()=>v
     </div>
     <div role="status" data-fee-request={state.loading?'loading':state.request_status}>
       {state.loading?<p>費率資料取得中</p>:state.request_status==='error'?<p>費率取得失敗 · {state.error?.message}</p>:
-        state.request_status==='success'?<p>費率快照已取得，適用性依各場站規則判定。</p>:null}
+        state.request_status==='success'?<p>費率快照已取得。費率有效性依停車時段與各場站規則判定，與車位時效分開。</p>:null}
       {state.fallback_reason==='local_after_failure'&&<p>使用本地備援草案</p>}
       {state.fallback_reason==='retained_after_failure'&&<p>使用最後有效快照</p>}
       {snapshot&&<p>{snapshot.fees.length===0?'無費率資料':snapshot.fees.length+' 筆費率規則'}

@@ -11,24 +11,25 @@ function App(){
     window.addEventListener('popstate',update)
     return ()=>window.removeEventListener('popstate',update)
   },[])
-  const allowMock=import.meta.env.DEV
-  const allowRemote=import.meta.env.DEV && import.meta.env.VITE_REMOTE_PROXY_READY==='true'
-  const config=resolveDataConfig(search,{allowMock,allowRemote,baseUrl:import.meta.env.VITE_API_BASE_URL,
-    remoteOrigin:window.location.origin,remoteRefresh:import.meta.env.VITE_REMOTE_REFRESH_READY==='true'})
-  const source=config.requested_source.replace('local_','').replace('_api','')
+  const allowMock=import.meta.env.DEV || ['127.0.0.1','localhost','[::1]'].includes(window.location.hostname)
+  const allowRemote=!import.meta.env.DEV || import.meta.env.VITE_REMOTE_PROXY_READY==='true'
+  const config=resolveDataConfig(search,{allowMock,allowRemote,defaultRemote:true,baseUrl:import.meta.env.VITE_API_BASE_URL,
+    remoteOrigin:window.location.origin,remoteRefresh:import.meta.env.DEV && import.meta.env.VITE_REMOTE_REFRESH_READY==='true'})
+  function selectSource(source:'remote'|'mock') {
+    const next=new URL(window.location.href)
+    next.searchParams.delete('snapshot')
+    next.searchParams.set('source',source)
+    if(next.search===search) return
+    window.history.pushState(null,'',next)
+    setSearch(next.search)
+  }
   return <ParkingData key={JSON.stringify(config)} config={config}>
-    {allowMock && <label>切換資料來源 <select value={source} onChange={event=>{
-      const next=new URL(window.location.href)
-      next.searchParams.delete('snapshot')
-      next.searchParams.set('source',event.target.value)
-      window.history.pushState(null,'',next)
-      setSearch(next.search)
-    }}>
-      <option value="sample">新版歷史快照</option>
-      <option value="legacy">舊版歷史快照</option>
-      <option value="mock">Mock API</option>
-      {(allowRemote||source==='remote') && <option value="remote">正式後端 API</option>}
-    </select></label>}
+    <div className="source-switch" role="group" aria-label="切換資料來源">
+      <button type="button" aria-pressed={config.requested_source==='remote_api'}
+        onClick={()=>selectSource('remote')}>即時停車資訊</button>
+      <button type="button" aria-pressed={config.requested_source==='mock_api'} disabled={!allowMock}
+        onClick={()=>selectSource('mock')}>展示模式</button>
+    </div>
   </ParkingData>
 }
 

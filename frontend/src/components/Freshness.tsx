@@ -12,7 +12,7 @@ export function LotFreshness({uid}:{uid:string}){
   const {freshness_status,age_seconds,source_timestamp,warnings}=value
   return <div className="lot-freshness" data-freshness={freshness_status}>
     <b>{freshnessLabels[freshness_status]}</b>
-    <p>車位來源時間 · {source_timestamp?<time dateTime={source_timestamp}>{source_timestamp}</time>:'未確認'}</p>
+    <p>{freshness_status==='historical'?'歷史車位來源時間':'車位來源時間'} · {source_timestamp?<time dateTime={source_timestamp}>{source_timestamp}</time>:'未確認'}</p>
     <p>資料年齡 · {age_seconds===null?'無法判定':Math.floor(age_seconds)+' 秒'}</p>
     {['stale','unknown'].includes(freshness_status) && <p>上方數字為最後已知車位資訊。</p>}
     {warnings.map(warning=><p key={warning}>{warning}</p>)}

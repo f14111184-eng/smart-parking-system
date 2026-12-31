@@ -65,7 +65,10 @@ export function useRecommendation(
       {preference==='費用優先' && report.fee_disabled_reason==='missing_trusted_fee' && <p>費用優先設定已降級，實際排名未考慮費用。</p>}
       {report.status==='zero_effective_weights' && <p>無法排名，有效權重總和為零。</p>}
       {report.status==='no_eligible_candidates' && <p>{source==='live'
-        ? '無可確認的即時推薦結果。':'目前沒有符合汽車推薦條件的場站。'}</p>}
+        ? report.excluded_results.length>0 && report.excluded_results.every(row=>row.exclusion_reasons.includes('availability_stale'))
+          ? '所有場站的車位資料均已過期，無法提供即時推薦。'
+          : '無可確認的即時推薦結果。'
+        : '目前沒有符合汽車推薦條件的場站。'}</p>}
       {report.status==='ranked' && <p>已排名 {report.ranked_results.length} 座 · 排除 {report.excluded_count} 座</p>}
     </div>
   </div>
