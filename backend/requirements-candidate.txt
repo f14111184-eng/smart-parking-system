@@ -1,6 +1,7 @@
-# Candidate list based on imports. Versions and Python support await backend maintainer confirmation.
-fastapi
-uvicorn
-requests
-python-dotenv
-jsonschema
+# Direct dependencies from the delivered Windows environment metadata.
+# Installed in a fresh WSL CPython 3.14.7 environment; maintainer baseline pending.
+fastapi==0.168.3
+uvicorn==0.58.0
+requests==2.34.2
+python-dotenv==1.2.4
+jsonschema==4.26.0

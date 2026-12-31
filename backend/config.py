@@ -18,6 +18,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 API_HOST = os.getenv("API_HOST", "127.0.0.1")
 API_PORT = int(os.getenv("API_PORT", "8000"))
+PARKING_READ_ONLY = os.getenv("PARKING_READ_ONLY", "1") != "0"
 
 API_CALLBACK_HOST = os.getenv(
     "API_CALLBACK_HOST",
@@ -29,9 +30,9 @@ API_LAN_HOST = os.getenv(
     "127.0.0.1"
 )
 
-ONEM2M_NOTIFICATION_URL = os.getenv(
-    "ONEM2M_NOTIFICATION_URL",
-    f"http://{API_CALLBACK_HOST}:{API_PORT}/api/notifications"
+ONEM2M_NOTIFICATION_URL = (
+    os.getenv("ONEM2M_NOTIFICATION_URL")
+    or f"http://{API_CALLBACK_HOST}:{API_PORT}/api/notifications"
 )
 
 
@@ -54,6 +55,9 @@ MN_CSE_BASE_URL = os.getenv(
 ONEM2M_ORIGIN = os.getenv(
     "ONEM2M_ORIGIN",
     ""
+)
+ONEM2M_CROSS_CSE_PATH = os.getenv(
+    "ONEM2M_CROSS_CSE_PATH", "/~/mn-cse/mn-name/SmartParking"
 )
 
 

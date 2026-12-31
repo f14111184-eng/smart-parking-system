@@ -97,7 +97,10 @@ export function createParkingDataController(config:DataConfig,fetchImpl?:typeof 
           return
         }
         const ack=result.body
-        const accepted=requested_source==='remote_api' ? parseParking(ack).success :
+        const remoteSnapshot = ack && typeof ack === 'object' && 'refresh_status' in ack
+          ? ack.refresh_status === 'success' && 'data' in ack ? ack.data : null
+          : ack
+        const accepted=requested_source==='remote_api' ? parseParking(remoteSnapshot).success :
           !!ack&&typeof ack==='object'&&'mode' in ack&&ack.mode==='mock_api'&&'status' in ack&&ack.status==='accepted'
         if(!accepted){
           publish({...view(repository.getState()),manualUpdate:{phase:'unknown',postTiming:result.timing}})

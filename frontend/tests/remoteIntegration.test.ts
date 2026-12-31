@@ -4,6 +4,9 @@ import { parseParking } from '../src/adapters/parkingAdapter'
 import { snapshotFreshness } from '../src/services/freshness'
 import { createParkingDataController,resolveDataConfig } from '../src/services/parkingDataController'
 import { createFeeDataController } from '../src/services/feeDataController'
+import { candidatesFromSnapshot } from '../src/recommendation/candidates'
+import { recommend } from '../src/recommendation/engine'
+import { distances } from '../src/services/distance'
 
 const anchor='2026-12-30T00:55:00+08:00'
 function load(batch?:string,individual?:string){
@@ -54,4 +57,52 @@ test('explicit remote manual update sends one POST then validates a separate GET
     {path:config.baseUrl+'/api/parking',method:'GET',marker:null},
   ])
   expect(parking.getSnapshot().manualUpdate?.phase).toBe('success')
+})
+
+test.each([
+  ['success',snapshot,true],
+  ['success',{},false],
+  ['failure',snapshot,false],
+] as const)('refresh envelope %s requires a valid snapshot and success status',async(status,data,accepted)=>{
+  const config=resolveDataConfig('?source=remote',{
+    allowMock:false,allowRemote:true,remoteOrigin:'http://localhost:5191',remoteRefresh:true,
+  })
+  const fetch=vi.fn<typeof globalThis.fetch>(async(_path,init)=>new Response(JSON.stringify(
+    init?.method==='POST' ? {refresh_status:status,cin:{resource_id:'synthetic'},data} : snapshot,
+  ),{headers:{'Content-Type':'application/json'}}))
+  const parking=createParkingDataController(config,fetch)
+  await parking.manualUpdate()
+  expect(fetch.mock.calls.map(([,init])=>init?.method)).toEqual(accepted?['POST','GET']:['POST'])
+  expect(parking.getSnapshot().manualUpdate?.phase).toBe(accepted?'success':'unknown')
+})
+
+test('fresh synthetic API data is ranked again when the leading lot fills up',async()=>{
+  const config=resolveDataConfig('?source=remote',{
+    allowMock:false,allowRemote:true,remoteOrigin:'http://localhost:5191',
+  })
+  const leadingUid=snapshot.parking_lots[0].parking_uid
+  let full=false
+  const controller=createParkingDataController(config,async()=>new Response(JSON.stringify({
+    ...snapshot,availability_source_update_time:anchor,
+    parking_lots:snapshot.parking_lots.map((lot,i)=>({
+      ...lot,available_spaces:full&&i===0?0:lot.available_spaces,
+    })),
+  }),{headers:{'Content-Type':'application/json'}}))
+  async function rank(){
+    await controller.refresh()
+    const data=controller.getSnapshot().data
+    if(!data) throw new Error('Synthetic API data was not accepted')
+    const freshness=new Map([...snapshotFreshness(data,'remote_api',now)]
+      .map(([uid,result])=>[uid,result.freshness_status]))
+    return recommend(candidatesFromSnapshot(data,distances(data),new Map(),freshness),{
+      data_source:'live',generated_at:data.generated_at,
+    })
+  }
+  expect((await rank()).ranked_results[0]?.parking_uid).toBe(leadingUid)
+  full=true
+  const updated=await rank()
+  expect(updated.ranked_results[0]?.parking_uid).not.toBe(leadingUid)
+  expect(updated.excluded_results).toContainEqual(expect.objectContaining({
+    parking_uid:leadingUid,exclusion_reasons:['full'],
+  }))
 })

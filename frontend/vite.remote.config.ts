@@ -1,12 +1,18 @@
 import { defineConfig, mergeConfig } from 'vite'
 import base from './vite.config'
 
-const target = new URL(process.env.PARKING_REMOTE_UPSTREAM ?? '')
-if (target.protocol !== 'https:' || target.username || target.password ||
+const localUpstream = process.env.PARKING_LOCAL_UPSTREAM
+const remoteUpstream = process.env.PARKING_REMOTE_UPSTREAM
+if (localUpstream && remoteUpstream) throw new Error('Set only one parking upstream')
+if (localUpstream && !/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/?$/.test(localUpstream)) {
+  throw new Error('PARKING_LOCAL_UPSTREAM must be an explicit HTTP loopback origin')
+}
+const target = new URL(localUpstream || remoteUpstream || '')
+if (target.protocol !== (localUpstream ? 'http:' : 'https:') || target.username || target.password ||
     target.pathname !== '/' || target.search || target.hash) {
   throw new Error('PARKING_REMOTE_UPSTREAM 必須為 HTTPS origin')
 }
-const allowRefresh = process.env.PARKING_ENABLE_REMOTE_REFRESH === '1'
+const allowRefresh = !localUpstream && process.env.PARKING_ENABLE_REMOTE_REFRESH === '1'
 const prefix = '/backend'
 const allowedGet = new Set(['/api/parking', '/api/fees', '/api/parking/events'])
 const refresh = '/api/parking/refresh'
@@ -48,7 +54,7 @@ export default defineConfig(mergeConfig(base, {
           proxy.on('proxyReq', outgoing => {
             for (const name of ['cookie', 'authorization', 'proxy-authorization', 'origin', 'referer',
               'x-parking-remote-refresh', 'x-parking-mock-refresh']) outgoing.removeHeader(name)
-            outgoing.setHeader('ngrok-skip-browser-warning', 'true')
+            if (!localUpstream) outgoing.setHeader('ngrok-skip-browser-warning', 'true')
           })
           proxy.on('proxyRes', (upstream, _request, downstream) => {
             downstream.once('close', () => {

@@ -16,6 +16,8 @@ from config import (
     ONEM2M_BASE_URL,
     MN_CSE_BASE_URL,
     ONEM2M_ORIGIN,
+    ONEM2M_CROSS_CSE_PATH,
+    PARKING_READ_ONLY,
     REFRESH_INTERVAL
 )
 
@@ -37,18 +39,20 @@ from gateway.match_tdx_parking import refresh_confirmed_matches
 # MN-CSE ID = /mn-cse
 # MN-CSE CSEBase = mn-name
 
-if not ONEM2M_BASE_URL:
-    raise RuntimeError("ONEM2M_BASE_URL 未設定")
-
 in_cse_url = urlsplit(ONEM2M_BASE_URL)
 
-if not in_cse_url.scheme or not in_cse_url.netloc:
+if ONEM2M_BASE_URL and (in_cse_url.scheme not in {"http", "https"} or
+                        not in_cse_url.hostname or in_cse_url.username is not None):
     raise RuntimeError("ONEM2M_BASE_URL 格式錯誤")
+if not ONEM2M_CROSS_CSE_PATH.startswith("/~/") or any(
+    char in ONEM2M_CROSS_CSE_PATH for char in "?#\\"
+):
+    raise RuntimeError("ONEM2M_CROSS_CSE_PATH 格式錯誤")
 
 # 使用 IN-CSE 的主機位置，透過 SP-relative addressing 存取 MN-CSE
 CROSS_CSE_BASE_URL = (
     f"{in_cse_url.scheme}://{in_cse_url.netloc}"
-    "/~/mn-cse/mn-name/SmartParking"
+    f"{ONEM2M_CROSS_CSE_PATH.rstrip('/')}"
 )
 
 # ParkingData 最新資料
@@ -211,7 +215,7 @@ def get_onem2m_headers():
 
 def read_parking_from_onem2m():
 
-    if not PARKING_LATEST_URL or not ONEM2M_ORIGIN:
+    if not ONEM2M_BASE_URL or not ONEM2M_ORIGIN:
         raise HTTPException(
             status_code=500,
             detail="IN-CSE / MN-CSE 設定不存在，請檢查 .env"
@@ -259,7 +263,7 @@ def read_parking_from_onem2m():
 
 def read_fee_from_onem2m():
 
-    if not FEE_CONTAINER_URL or not ONEM2M_ORIGIN:
+    if not ONEM2M_BASE_URL or not ONEM2M_ORIGIN:
         raise HTTPException(
             status_code=500,
             detail="IN-CSE / MN-CSE FeeData 設定不存在"
@@ -610,7 +614,9 @@ async def auto_basic_data_refresh_loop():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
+    if PARKING_READ_ONLY:
+        yield
+        return
     refresh_tasks = [
         asyncio.create_task(auto_refresh_loop()),
         asyncio.create_task(auto_basic_data_refresh_loop())
@@ -618,15 +624,12 @@ async def lifespan(app: FastAPI):
 
     print("\n========== SmartParking 自動排程已啟動 ==========")
 
-    yield
-
-    for task in refresh_tasks:
-        task.cancel()
-
-    await asyncio.gather(
-        *refresh_tasks,
-        return_exceptions=True
-    )
+    try:
+        yield
+    finally:
+        for task in refresh_tasks:
+            task.cancel()
+        await asyncio.gather(*refresh_tasks, return_exceptions=True)
 
     print("\n========== SmartParking 自動排程已停止 ==========")
 
@@ -677,7 +680,8 @@ def get_parking():
 
 @app.post("/api/parking/refresh")
 def refresh_parking():
-
+    if PARKING_READ_ONLY:
+        raise HTTPException(status_code=405, detail="Parking refresh is disabled in read-only mode")
     return perform_refresh()
 
 
@@ -715,13 +719,6 @@ async def receive_notification(request: Request):
         except json.JSONDecodeError as e:
 
             print("Notification JSON 格式錯誤：", str(e))
-
-            print(
-                raw_body[:1000].decode(
-                    "utf-8",
-                    errors="replace"
-                )
-            )
 
             return Response(status_code=400)
 
