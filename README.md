@@ -4,11 +4,12 @@
 
 Smart Parking System is a parking recommendation prototype for the area around National Cheng Kung University (NCKU) in Tainan. The React frontend combines parking availability, straight-line distance, and eligible fee estimates. The backend prepares parking snapshots from municipal SOA and TDX data, stores snapshots in oneM2M, and serves updates through FastAPI.
 
-Start with the bundled synthetic data or the local Mock API. Both modes run without a TDX account, a oneM2M server, or an ngrok tunnel.
+The app defaults to official parking information. When the official API is unavailable, the app can display a clearly marked bundled historical sample. Use the separate Mock API demo to explore simulated updates without a TDX account, a oneM2M server, or an ngrok tunnel.
 
 ## Features
 
 - **Map and location:** Browse parking markers and details on an OpenStreetMap map. When browser location is available, use it for straight-line distances. The app falls back to the reference center when location is unavailable.
+- **Driving directions:** Open Google Maps from any ranked parking row or its map popup. The app sends only the lot coordinates as the destination. See the [navigation guide](docs/NAVIGATION.md).
 - **Recommendations:** Choose a preset for distance, availability, or cost. The interface shows requested and effective weights, and explains why a lot is excluded or why the fee weight is disabled.
 - **Fee estimates:** Strict estimates require applicable, verified rules. A conditional reference estimate requires the user to accept the applicable assumptions and is excluded from recommendation scoring. If there is no trustworthy fee for every eligible lot, the engine can fall back to distance and availability.
 - **Data freshness and updates:** Display the age or uncertainty of availability data. In API modes, server-sent events (SSE) trigger a fresh GET for the affected data. The Mock console can simulate full lots and fee changes.
@@ -36,6 +37,8 @@ flowchart LR
 
 The API exposes read and notification handlers, and the backend includes ContentInstance (CIN) upload tools. A fresh deployment still needs confirmed CSE topology, AE and container setup, permissions, and subscriptions. See the [deployment prerequisites](deploy/README.md) and [API contracts](contracts/README.md).
 
+Local validation replaces the CSE with a synthetic HTTP fixture. The read-only API and same-origin proxy exercise ParkingData, FeeData and both event types without contacting SOA, TDX or a deployed CSE. Browser demonstrations may also run against the standalone Mock API.
+
 ## Screenshots
 
 All screenshots were captured from the running application with synthetic parking data. Browser geolocation was disabled for these captures.
@@ -49,6 +52,8 @@ All screenshots were captured from the running application with synthetic parkin
 | ![Conditional parking estimate with its assumptions and limitations](docs/screenshots/conditional-estimate.png) | ![Mock SSE connected and the ranking updated after a lot filled up](docs/screenshots/mock-sse-update.png) |
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+See the [final verification record](docs/APP-18-FINAL-VERIFY.md) for the latest screenshots, acceptance matrix and deployment status.
 
 ## Project Structure
 
@@ -105,7 +110,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 Use a modern browser. Install dependencies in the environment that runs the frontend. OpenStreetMap tiles require network access. Browser geolocation requires permission and a secure context such as loopback or HTTPS.
 
-The Python backend entry point is `gateway.api_server:app`, relative to `backend/`. Its [candidate dependencies](backend/requirements-candidate.txt), Python version, and CSE provisioning need maintainer confirmation. Starting the delivered backend starts refresh jobs.
+The Python backend entry point is `gateway.api_server:app`, relative to `backend/`. The [candidate dependencies](backend/requirements-candidate.txt) were installed in a fresh WSL CPython 3.14.7 environment. The maintainer's exact dependency list and CSE provisioning still need confirmation. Read-only mode is the default and skips both refresh jobs.
 
 ## Usage
 
@@ -129,11 +134,12 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 | Mode | How to open it | Data |
 | --- | --- | --- |
-| Local | [Open the local app](http://127.0.0.1:5173/) after starting Vite. | Bundled synthetic snapshots. |
+| Official (default) | Open the app with the configured [read-only proxy](#api-integration). Bare Vite shows the historical fallback and an API configuration notice. | Official API, with last successful data retained on failures. The bundled historical sample is shown after an initial failure. |
 | Mock | From a second terminal in `frontend/`, run `node.exe scripts/mock-sse-demo.mjs` on Windows or `node scripts/mock-sse-demo.mjs` in WSL. Then [open Mock mode](http://127.0.0.1:5173/?source=mock). | Local Mock HTTP API and SSE on port 8001. Type `full`, `recover`, or `fees` in the Mock terminal to trigger simulated changes. |
-| Read-only backend | Start Vite with the HTTPS proxy configuration below and [open API mode](http://127.0.0.1:5191/?source=remote). | Snapshots and SSE from an authorized HTTPS backend. |
+| Read-only backend | Start Vite with the HTTPS proxy configuration below and [open API mode](http://127.0.0.1:5191/). | Snapshots and SSE from an authorized HTTPS backend. |
+| Local read-only backend | Start FastAPI in read-only mode on the same host as Vite and use the loopback proxy described below. | Snapshots from the configured isolated CSE and live SSE. |
 
-The Mock server allows browser origins on port 5173 for `127.0.0.1` and `localhost`. Use free ports and stop each service in its own terminal with `Ctrl+C`. The standard production build produces static frontend files. Mock and backend proxy modes are Vite development entry points.
+The mode selector offers official parking information and Mock demo. Existing development URLs `?source=sample`, `?source=legacy`, `?snapshot=legacy`, `?source=remote` and `?source=mock` remain supported. Mock allows browser origins on port 5173 for `127.0.0.1` and `localhost`. Use free ports and stop each service with `Ctrl+C`. Static deployments must provide the same-origin `/backend` routes to use official mode. See the [data source and freshness guide](docs/DATA-SOURCES.md).
 
 ## API Integration
 
@@ -161,7 +167,7 @@ PARKING_REMOTE_UPSTREAM=https://backend.example.com PARKING_ENABLE_REMOTE_REFRES
 | `GET /api/parking/events` | Open an SSE stream for parking and fee change notices. |
 | `POST /api/notifications` | Backend callback for oneM2M. This route stays outside the frontend proxy. |
 
-The browser reaches the read routes through `/backend`. Published event payloads trigger fixed GET routes. Keep credentials out of `VITE_*` variables. See [API contracts](contracts/README.md) for the manual refresh response discrepancy.
+For a same-machine setup, unset `PARKING_REMOTE_UPSTREAM` and use the process variable `PARKING_LOCAL_UPSTREAM=http://127.0.0.1:8000` with the same Vite config. The local proxy accepts only literal loopback HTTP with an explicit port and disables refresh. The HTTPS mode retains TLS verification. The browser accesses fixed read routes through `/backend` and SSE notices trigger fresh GETs. Keep credentials out of `VITE_*` variables. See the [API contracts](contracts/README.md) and [read-only backend instructions](deploy/README.md).
 
 ## Testing
 
@@ -173,13 +179,13 @@ npm test
 npm run build
 ```
 
-In Windows PowerShell, use `npm.cmd` for the same commands. The release candidate passed **446 tests across 23 files**, TypeScript checks, and the production build. Windows browser verification covered local and Mock modes. It used simulated location and synthetic data. See the [verification notes](docs/RELEASE-PREP.md).
+In Windows PowerShell, use `npm.cmd` for the same commands. The current frontend suite contains **470 tests across 25 files**, including API refresh, navigation, source selection and freshness regression cases. Use the [isolated integration guide](deploy/README.md) for the backend HTTP and proxy tests.
 
 ## Known Limitations
 
 - The demo has six synthetic lots. Availability and prices are illustrative, and distance is straight-line.
 - Conditional reference prices depend on accepted assumptions and may differ from actual charges. Unsupported rules or missing evidence can leave an estimate unavailable.
-- Full deployment requires Python dependency confirmation, CSE initialization, access controls, subscriptions, and joint verification of the notification chain. Manual refresh stays disabled in the read-only workflow while the response contract is reconciled.
+- Full deployment requires maintainer confirmation of the dependency baseline, CSE initialization, access controls, subscriptions, and joint verification of the notification chain. Manual refresh stays disabled in read-only mode.
 - Open-source licensing for the project and permission to redistribute production data remain pending. See the [release preparation notes](docs/RELEASE-PREP.md). Map attribution is displayed in the app.
 
 ## Contributors
