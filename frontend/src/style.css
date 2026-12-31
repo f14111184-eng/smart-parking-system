@@ -106,3 +106,10 @@ article.selected button,article:hover button { background:#075f60; color:white }
 .ranking-picker-options { max-height: 10rem; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; margin-top: 6px }
 .ranking-picker-options button { display: block; width: 100%; min-height: 3rem; padding: .65rem; text-align: left; font: inherit; color: inherit; background: white; border: 1px solid #c8d9dc; border-radius: 6px }
 .ranking-picker-options button[aria-pressed="true"] { background: #dcefeb; border-color: #087875 }
+.ranking-picker-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center }
+.parking-navigation { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:6px 10px; border-radius:9px; background:#edf6f5; color:#075f60; font-size:14px; font-weight:600; text-decoration:none }
+.parking-navigation svg { flex:none }
+a.parking-navigation:hover, a.parking-navigation:focus-visible { background:#075f60; color:white }
+.parking-navigation[aria-disabled] { color:#526872; flex-wrap:wrap }
+.popup-info .parking-navigation { display:flex; width:fit-content; margin:6px 0 }
+article .parking-navigation { align-self:flex-start; margin-top:12px }

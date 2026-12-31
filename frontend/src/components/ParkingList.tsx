@@ -5,6 +5,7 @@ import type { FeeRecord } from '../fee/types'
 import { RecommendationContext, RecommendationDetails, useRecommendation } from './Recommendation'
 import { FreshnessContext, LotFreshness } from './Freshness'
 import { formatDistance } from '../services/distance'
+import { ParkingNavigation } from './ParkingNavigation'
 const ParkingMap = lazy(() => import('./ParkingMap'))
 import type { ParkingLot, ParkingSnapshot } from '../types/parking'
 import { appConfig } from '../config/appConfig'
@@ -42,6 +43,7 @@ export function ParkingCard({ lot, selected, onSelect }: {
 }) {
   return <article className={selected ? 'selected' : undefined} onClick={onSelect}>
     <LotDetails lot={lot}/>
+    <ParkingNavigation lot={lot}/>
     <button type="button" aria-pressed={!!selected} aria-label={'在地圖查看 ' + lot.parking_name}>
       {selected ? '已選取 · 返回地圖' : '在地圖查看'} ↗
     </button>
@@ -98,8 +100,11 @@ export function ParkingList({ data, source='sample', sourceLabel, simulated=fals
         {rankedLots.map(lot=>{
           const row = ranking.byUid.get(lot.parking_uid)!
           const title = row.rank == null ? (row.eligible ? '無法排名' : '不參與排名') : `第 ${row.rank} 名 · ${row.total_score?.toFixed(2)} 分`
-          return <button type="button" key={lot.parking_uid} aria-pressed={shown.parking_uid===lot.parking_uid}
-            onClick={()=>{setFocus(null);setSelected(lot.parking_uid)}}>{title}｜{lot.parking_name}</button>
+          return <div className="ranking-picker-row" key={lot.parking_uid}>
+            <button type="button" aria-pressed={shown.parking_uid===lot.parking_uid}
+              onClick={()=>{setFocus(null);setSelected(lot.parking_uid)}}>{title}｜{lot.parking_name}</button>
+            <ParkingNavigation lot={lot}/>
+          </div>
         })}
       </div>
     </div>}

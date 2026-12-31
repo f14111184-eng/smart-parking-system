@@ -5,6 +5,7 @@ import { Circle, CircleMarker, MapContainer, Marker, Popup, TileLayer, useMap } 
 import { mapModel } from '../services/mapModel'
 import type { ParkingSnapshot, ParkingLot } from '../types/parking'
 import { LotDetails } from './ParkingList'
+import { ParkingNavigation } from './ParkingNavigation'
 
 import type { Fix } from '../services/location'
 
@@ -88,7 +89,10 @@ function Layers({data, focus, selected, onSelect, sourceLabel}: Props) {
         eventHandlers={{ click: () => onSelect(id) }}>
         <Popup minWidth={200} maxWidth={Math.min(320,map.getSize().x - 68)} maxHeight={225}
           autoPanPaddingTopLeft={[5,84]}>
-          <div className="popup-info"><b>{sourceLabel??'離線測試 · 非即時資料'}</b><LotDetails lot={lot}/></div>
+          <div className="popup-info"><b>{sourceLabel??'離線測試 · 非即時資料'}</b>
+            <ParkingNavigation lot={lot}/>
+            <LotDetails lot={lot}/>
+          </div>
         </Popup>
       </Marker>
     })}
